@@ -22,56 +22,617 @@ This system provides an automated, objective solution for stress level detection
 
 The project is organized into logical modules for maintainability and scalability:
 
-- **data/**: Storage directory for raw data, processed training data, and test datasets in CSV format
-- **models/**: Directory containing saved machine learning models and data preprocessing scalers
-- **src/**: Core source code modules including data generation, preprocessing, feature engineering, and model training
-- **api/**: FastAPI backend implementation providing REST endpoints for stress level predictions
-- **frontend/**: Streamlit dashboard application for interactive stress level monitoring
-- **tests/**: Comprehensive unit test suite for all core functionality
-- **logs/**: Application log files for debugging and monitoring
-- **Configuration Files**: YAML configuration file, environment variables file, and requirements specification
+```
+AI-based-stress-level-detection-system/
+│
+├── 📁 data/                          # Data storage directory
+│   ├── raw_data.csv                 # Generated synthetic physiological data
+│   ├── train_data.csv               # Preprocessed training dataset
+│   ├── test_data.csv                # Preprocessed test dataset
+│   └── .gitkeep                     # Directory placeholder
+│
+├── 📁 models/                        # Trained models storage
+│   ├── stress_model.pkl             # Best trained ML model (Neural Network)
+│   ├── scaler.pkl                   # Data normalization scaler
+│   └── .gitkeep                     # Directory placeholder
+│
+├── 📁 src/                           # Core source code modules
+│   ├── __init__.py                  # Package initialization
+│   ├── generate_data.py             # Synthetic data generation module
+│   ├── preprocessing.py             # Data cleaning and normalization
+│   ├── features.py                  # Feature engineering pipeline
+│   └── model.py                     # ML model training and evaluation
+│
+├── 📁 api/                           # FastAPI backend
+│   ├── __init__.py                  # Package initialization
+│   └── main.py                      # API endpoints and routes
+│
+├── 📁 frontend/                      # Streamlit dashboard
+│   └── dashboard.py                 # Interactive web interface
+│
+├── 📁 tests/                         # Unit test suite
+│   ├── test_preprocessing.py        # Preprocessing tests
+│   ├── test_features.py             # Feature engineering tests
+│   └── test_model.py                # Model training tests
+│
+├── 📁 logs/                          # Application logs
+│
+├── 📄 config.yaml                    # Configuration file (model params, paths)
+├── 📄 .env                           # Environment variables
+├── 📄 .env.example                   # Environment variables template
+├── 📄 requirements.txt               # Python dependencies
+├── 📄 train_model.py                 # Main training script
+│
+├── 📄 start_all.bat                  # Start both API and Dashboard (Windows)
+├── 📄 start_api.bat                  # Start API server (Windows)
+├── 📄 start_dashboard.bat            # Start Dashboard (Windows)
+│
+├── 📄 README.md                      # Main project documentation
+├── 📄 PROJECT_DOCUMENTATION.md       # Comprehensive technical documentation
+├── 📄 QUICKSTART.md                  # Quick start guide
+├── 📄 ENV_SETUP.md                   # Environment setup guide
+│
+└── 📄 .gitignore                     # Git ignore rules
+```
 
-## Installation
+### Directory Descriptions
+
+- **data/**: Storage directory for raw data, processed training data, and test datasets in CSV format. Contains generated synthetic physiological data with stress level labels.
+
+- **models/**: Directory containing saved machine learning models and data preprocessing scalers. The best performing model is automatically saved here after training.
+
+- **src/**: Core source code modules including data generation, preprocessing, feature engineering, and model training. All machine learning logic is contained in this directory.
+
+- **api/**: FastAPI backend implementation providing REST endpoints for stress level predictions. Handles request validation, feature engineering, model inference, and response formatting.
+
+- **frontend/**: Streamlit dashboard application for interactive stress level monitoring. Provides user-friendly interface for single and batch predictions with visualizations.
+
+- **tests/**: Comprehensive unit test suite for all core functionality. Includes tests for preprocessing, feature engineering, and model training components.
+
+- **logs/**: Application log files for debugging and monitoring. Contains runtime logs and error traces.
+
+- **Configuration Files**: YAML configuration file for model parameters, environment variables file for API settings, and requirements specification for dependencies.
+
+## Installation & Setup Guide
 
 ### Prerequisites
 
-- Python 3.8 or higher
-- pip package manager
-- Virtual environment support (recommended)
+Before starting, ensure you have the following installed on your system:
 
-### Step-by-Step Setup
+- **Python 3.8 or higher** - Check version: `python --version` or `python3 --version`
+- **pip package manager** - Usually comes with Python
+- **Git** (optional) - For cloning the repository
+- **Text Editor** - For editing configuration files if needed
 
-**Step 1: Create Virtual Environment**
+### Complete Setup Process
 
-On Windows systems, create a virtual environment using Python's venv module, then activate it using the Scripts folder activation script. On Linux and Mac systems, use python3 instead of python, and activate the environment using the source command with the bin folder activation script.
+Follow these steps carefully to set up and run the project:
 
-**Step 2: Install Dependencies**
+#### Step 1: Clone or Download the Project
 
-Install all required Python packages by running pip install with the requirements.txt file, which contains all necessary dependencies including machine learning libraries, API frameworks, visualization tools, and testing utilities.
+**Option A: Using Git (Recommended)**
 
-**Step 3: Generate Sample Data**
+```bash
+git clone https://github.com/asadchaudhary79/AI-based-stress-level-detection-system.git
+cd AI-based-stress-level-detection-system
+```
 
-Execute the data generation script located in the src directory to create synthetic physiological data samples with realistic parameters for training and testing purposes. This will create a CSV file with over 1000 samples.
+**Option B: Download ZIP**
 
-**Step 4: Train Models**
+- Download the project ZIP file from GitHub
+- Extract it to your desired location
+- Open terminal/command prompt in the extracted folder
 
-Run the training script with the generate-data flag to automatically create sample data, preprocess it, engineer features, train multiple machine learning models, evaluate their performance, and save the best performing model to the models directory.
+#### Step 2: Create Virtual Environment
 
-**Step 5: Configure Environment (Optional)**
+**Windows:**
 
-Copy the example environment file to create your own environment configuration file, then edit it with your specific settings for API configuration, model paths, logging, and other environment-specific parameters.
+```bash
+python -m venv venv
+venv\Scripts\activate
+```
 
-## Quick Start
+**Linux/Mac:**
 
-### Using Batch Files (Windows)
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
 
-Start both the API server and dashboard simultaneously using the start_all batch file. Alternatively, start them separately using the individual batch files for the API server and dashboard respectively.
+**Verify activation:** You should see `(venv)` at the beginning of your command prompt.
 
-### Manual Start
+#### Step 3: Install Dependencies
 
-In the first terminal window, start the API server using uvicorn to run the FastAPI application with auto-reload enabled for development. The API will be available at http://localhost:8000 with interactive documentation at http://localhost:8000/docs.
+```bash
+pip install -r requirements.txt
+```
 
-In a second terminal window, launch the Streamlit dashboard by running the dashboard script from the frontend directory. The dashboard will automatically open in your browser at http://localhost:8501.
+This will install all required packages:
+
+- NumPy, Pandas (data processing)
+- scikit-learn (machine learning)
+- FastAPI, Uvicorn (API framework)
+- Streamlit (dashboard)
+- Plotly (visualizations)
+- And other dependencies
+
+**Note:** Installation may take 2-5 minutes depending on your internet speed.
+
+#### Step 4: Generate Training Data
+
+```bash
+python src/generate_data.py
+```
+
+This creates `data/raw_data.csv` with 1000+ synthetic samples. You should see:
+
+- "Data saved to data/raw_data.csv"
+- Shape information
+- Stress level distribution
+
+#### Step 5: Train the Machine Learning Models
+
+```bash
+python train_model.py --generate-data
+```
+
+**What this does:**
+
+1. Generates data (if not already done)
+2. Preprocesses the data (cleaning, normalization)
+3. Engineers features (HRV metrics, rolling stats, composite indicators)
+4. Trains 3 models (Random Forest, SVM, Neural Network)
+5. Evaluates and selects the best model
+6. Saves the best model to `models/stress_model.pkl`
+
+**Expected output:**
+
+- Training progress for each model
+- Cross-validation scores
+- Test accuracy for each model
+- Best model selection message
+- "Model saved to models/stress_model.pkl"
+
+**Time:** This process takes 1-3 minutes depending on your system.
+
+#### Step 6: Verify Installation
+
+Check that these files exist:
+
+- `models/stress_model.pkl` - Trained model
+- `models/scaler.pkl` - Data scaler
+- `data/raw_data.csv` - Generated data
+
+If all files exist, you're ready to run the system!
+
+## Running the Project
+
+### Method 1: Using Batch Files (Windows - Easiest)
+
+**Start Both API and Dashboard:**
+
+```bash
+start_all.bat
+```
+
+This opens two windows:
+
+- API server on http://localhost:8000
+- Dashboard on http://localhost:8501
+
+**Or Start Separately:**
+
+```bash
+# Terminal 1 - API Server
+start_api.bat
+
+# Terminal 2 - Dashboard
+start_dashboard.bat
+```
+
+### Method 2: Manual Start (All Platforms)
+
+**Terminal 1 - Start API Server:**
+
+```bash
+# Make sure virtual environment is activated
+uvicorn api.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+**Expected output:**
+
+```
+INFO:     Uvicorn running on http://0.0.0.0:8000
+INFO:     Application startup complete.
+```
+
+**Terminal 2 - Start Dashboard:**
+
+```bash
+# Make sure virtual environment is activated
+streamlit run frontend/dashboard.py
+```
+
+**Expected output:**
+
+```
+You can now view your Streamlit app in your browser.
+Local URL: http://localhost:8501
+```
+
+The dashboard will automatically open in your default browser.
+
+### Method 3: Using Shell Scripts (Linux/Mac)
+
+```bash
+# Make scripts executable (first time only)
+chmod +x start_api.sh
+chmod +x start_dashboard.sh
+
+# Start API
+./start_api.sh
+
+# Start Dashboard (in another terminal)
+./start_dashboard.sh
+```
+
+## Accessing the System
+
+Once both services are running:
+
+1. **API Server:**
+
+   - Base URL: http://localhost:8000
+   - Interactive API Docs: http://localhost:8000/docs
+   - Health Check: http://localhost:8000/health
+   - ReDoc: http://localhost:8000/redoc
+
+2. **Dashboard:**
+   - URL: http://localhost:8501
+   - Opens automatically in browser
+   - Three pages: Single Prediction, Batch Prediction, Model Metrics
+
+## Quick Test
+
+### Test 1: API Health Check
+
+Open browser or use curl:
+
+```bash
+curl http://localhost:8000/health
+```
+
+Expected response:
+
+```json
+{ "status": "healthy", "model": "loaded", "scaler": "loaded" }
+```
+
+### Test 2: Single Prediction via API
+
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{"heart_rate":75.0,"hrv":45.0,"gsr":3.0,"temperature":36.5}'
+```
+
+Expected response:
+
+```json
+{
+  "stress_level": 0,
+  "confidence": 0.95,
+  "probabilities": { "low": 0.95, "medium": 0.04, "high": 0.01 },
+  "message": "Low stress - You're in a relaxed state"
+}
+```
+
+### Test 3: Dashboard
+
+1. Open http://localhost:8501
+2. Go to "Single Prediction" page
+3. Enter values:
+   - Heart Rate: 75
+   - HRV: 45
+   - GSR: 3.0
+   - Temperature: 36.5
+4. Click "Predict Stress Level"
+5. View results with visualizations
+
+## Common Issues & Solutions
+
+### Issue 1: "python: command not found"
+
+**Solution:**
+
+- Windows: Use `py` instead of `python`
+- Linux/Mac: Use `python3` instead of `python`
+- Or install Python from python.org
+
+### Issue 2: "pip: command not found"
+
+**Solution:**
+
+```bash
+# Windows
+py -m ensurepip --upgrade
+
+# Linux/Mac
+python3 -m ensurepip --upgrade
+```
+
+### Issue 3: "ModuleNotFoundError" when running scripts
+
+**Solution:**
+
+1. Ensure virtual environment is activated (see `(venv)` in prompt)
+2. Reinstall dependencies: `pip install -r requirements.txt`
+3. Check you're in the project root directory
+
+### Issue 4: "Port 8000 already in use"
+
+**Solution:**
+
+- Close other applications using port 8000
+- Or change port in `.env` file: `API_PORT=8001`
+- Update dashboard API URL accordingly
+
+### Issue 5: "Model not found" error
+
+**Solution:**
+
+1. Run training script: `python train_model.py`
+2. Verify `models/stress_model.pkl` exists
+3. Check file paths in `config.yaml`
+
+### Issue 6: Dashboard shows "API not available"
+
+**Solution:**
+
+1. Ensure API server is running (check Terminal 1)
+2. Verify API URL in dashboard matches running server
+3. Check firewall settings
+4. Try accessing http://localhost:8000/health directly
+
+### Issue 7: Installation fails with errors
+
+**Solution:**
+
+```bash
+# Upgrade pip first
+pip install --upgrade pip
+
+# Install dependencies one by one if needed
+pip install numpy pandas scikit-learn
+pip install fastapi uvicorn
+pip install streamlit plotly
+```
+
+## Step-by-Step First Run Checklist
+
+Follow this checklist for your first run:
+
+- [ ] Python 3.8+ installed and verified
+- [ ] Project folder downloaded/cloned
+- [ ] Virtual environment created and activated
+- [ ] Dependencies installed successfully
+- [ ] Training data generated (`data/raw_data.csv` exists)
+- [ ] Models trained (`models/stress_model.pkl` exists)
+- [ ] API server started (Terminal 1 running)
+- [ ] Dashboard started (Terminal 2 running)
+- [ ] API health check passes (http://localhost:8000/health)
+- [ ] Dashboard accessible (http://localhost:8501)
+- [ ] Test prediction works successfully
+
+## Development Workflow
+
+### Making Changes
+
+1. **Activate virtual environment** (always do this first)
+2. **Make code changes**
+3. **Test changes:**
+   - Run unit tests: `pytest tests/ -v`
+   - Test API endpoints
+   - Test dashboard functionality
+4. **Commit changes:**
+   ```bash
+   git add .
+   git commit -m "Description of changes"
+   git push
+   ```
+
+### Re-training Models
+
+If you modify preprocessing or features:
+
+```bash
+python train_model.py
+```
+
+This will retrain with existing data. Use `--generate-data` flag to regenerate data first.
+
+### Updating Dependencies
+
+If you add new packages:
+
+```bash
+pip freeze > requirements.txt
+```
+
+## Production Deployment
+
+For production deployment:
+
+1. **Set environment variables:**
+
+   - `ENVIRONMENT=production`
+   - `API_RELOAD=false`
+   - Configure proper CORS origins
+
+2. **Use production server:**
+
+   ```bash
+   uvicorn api.main:app --host 0.0.0.0 --port 8000 --workers 4
+   ```
+
+3. **Set up reverse proxy** (nginx/Apache) if needed
+
+4. **Configure logging** for production monitoring
+
+## Getting Help
+
+If you encounter issues:
+
+1. **Check logs:** Look in `logs/` directory
+2. **Review documentation:** See PROJECT_DOCUMENTATION.md
+3. **Check GitHub Issues:** Search for similar problems
+4. **Verify setup:** Run through the checklist above
+5. **Test components:** Verify each step works independently
+
+## Quick Start (TL;DR)
+
+**For experienced developers who want to get started quickly:**
+
+```bash
+# 1. Setup
+python -m venv venv
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # Linux/Mac
+pip install -r requirements.txt
+
+# 2. Train model
+python train_model.py --generate-data
+
+# 3. Run (in two terminals)
+# Terminal 1:
+uvicorn api.main:app --reload
+
+# Terminal 2:
+streamlit run frontend/dashboard.py
+```
+
+**Access:**
+
+- API: http://localhost:8000/docs
+- Dashboard: http://localhost:8501
+
+**For detailed step-by-step instructions, see the "Installation & Setup Guide" section above.**
+
+## Detailed Workflow
+
+### Training Pipeline Flow
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    TRAINING PIPELINE                        │
+└─────────────────────────────────────────────────────────────┘
+
+Step 1: Data Generation
+  ├─→ Generate 1000+ synthetic samples
+  ├─→ Assign stress levels (0, 1, 2)
+  ├─→ Add realistic noise and missing values
+  └─→ Save to data/raw_data.csv
+
+Step 2: Data Preprocessing
+  ├─→ Load raw data
+  ├─→ Handle missing values (mean imputation)
+  ├─→ Remove outliers (IQR method)
+  ├─→ Split train/test (80/20 ratio)
+  └─→ Normalize features (StandardScaler)
+
+Step 3: Feature Engineering
+  ├─→ Calculate HRV metrics (std, CV, trend)
+  ├─→ Compute rolling statistics (mean, std, ROC)
+  ├─→ Create composite stress indicators
+  └─→ Feature selection (correlation analysis)
+
+Step 4: Model Training
+  ├─→ Train Random Forest (100 trees, depth 10)
+  ├─→ Train SVM (RBF kernel, C=1.0)
+  ├─→ Train Neural Network (2 hidden layers: 100, 50)
+  └─→ 5-fold cross-validation for each model
+
+Step 5: Model Evaluation
+  ├─→ Test set evaluation
+  ├─→ Classification reports (precision, recall, F1)
+  ├─→ Confusion matrices
+  └─→ Select best model (highest test accuracy)
+
+Step 6: Model Persistence
+  ├─→ Save best model to models/stress_model.pkl
+  ├─→ Save scaler to models/scaler.pkl
+  └─→ Ready for deployment
+```
+
+### Prediction Pipeline Flow
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                   PREDICTION PIPELINE                       │
+└─────────────────────────────────────────────────────────────┘
+
+User Input (Physiological Data)
+  │
+  ├─→ [1] Data Validation
+  │     ├─→ Check data types (float)
+  │     ├─→ Validate ranges (heart_rate: 40-200, etc.)
+  │     └─→ Handle missing values
+  │
+  ├─→ [2] Feature Engineering
+  │     ├─→ Calculate HRV metrics
+  │     ├─→ Compute rolling statistics (window=5)
+  │     └─→ Create composite indicators
+  │
+  ├─→ [3] Data Normalization
+  │     └─→ Apply saved scaler (from training)
+  │
+  ├─→ [4] Model Inference
+  │     ├─→ Load trained model
+  │     ├─→ Generate prediction (0, 1, or 2)
+  │     └─→ Calculate probabilities for all classes
+  │
+  ├─→ [5] Response Generation
+  │     ├─→ Stress level (integer: 0, 1, 2)
+  │     ├─→ Confidence score (max probability)
+  │     ├─→ Class probabilities (low, medium, high)
+  │     └─→ Human-readable message
+  │
+  └─→ Return JSON Response to User
+```
+
+### API Request Flow
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    API REQUEST FLOW                         │
+└─────────────────────────────────────────────────────────────┘
+
+Client Request (HTTP POST)
+  │
+  ├─→ FastAPI receives request
+  │
+  ├─→ Pydantic Validation
+  │     ├─→ Validate data types
+  │     ├─→ Check value ranges
+  │     └─→ Handle validation errors (400/422)
+  │
+  ├─→ Feature Preparation
+  │     ├─→ Create DataFrame from input
+  │     ├─→ Apply feature engineering pipeline
+  │     └─→ Normalize using saved scaler
+  │
+  ├─→ Model Prediction
+  │     ├─→ Load model (if not in memory)
+  │     ├─→ Predict stress level
+  │     └─→ Get probability distribution
+  │
+  ├─→ Response Formatting
+  │     ├─→ Format JSON response
+  │     ├─→ Include metadata
+  │     └─→ Add error handling
+  │
+  └─→ Return JSON Response (200 OK)
+```
 
 ## Usage
 
@@ -89,23 +650,356 @@ The API provides RESTful endpoints for programmatic access. Send POST requests t
 
 For batch processing, send multiple data points in a single request to the batch-predict endpoint. The system processes all entries and returns predictions for each data point along with the total number of samples processed.
 
-## API Endpoints
+## System Architecture
 
-### Root Endpoint
+### High-Level Architecture Diagram
 
-GET request to the root path returns API information including message, version number, current environment, and available endpoint paths for health checks, predictions, batch predictions, and documentation.
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                      USER INTERFACE LAYER                       │
+│  ┌──────────────────────┐        ┌──────────────────────┐    │
+│  │   Streamlit Dashboard │        │    REST API Client    │    │
+│  │   (Port 8501)         │        │    (HTTP Requests)    │    │
+│  └───────────┬───────────┘        └───────────┬───────────┘    │
+└──────────────┼─────────────────────────────────┼───────────────┘
+               │                                 │
+               └──────────────┬──────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────────┐
+│                    APPLICATION LAYER                            │
+│  ┌──────────────────────────────────────────────────────────┐  │
+│  │              FastAPI Backend (Port 8000)                 │  │
+│  │  ┌────────────────────────────────────────────────────┐  │  │
+│  │  │         Prediction Service                         │  │  │
+│  │  │  • Request Validation (Pydantic)                   │  │  │
+│  │  │  • Feature Engineering                            │  │  │
+│  │  │  • Data Normalization                             │  │  │
+│  │  │  • Model Inference                                │  │  │
+│  │  │  • Response Formatting                            │  │  │
+│  │  └────────────────────────────────────────────────────┘  │  │
+│  └──────────────────────────────────────────────────────────┘  │
+└─────────────────────────────┬─────────────────────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────────┐
+│                       MODEL LAYER                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐        │
+│  │   Random     │  │      SVM     │  │   Neural     │        │
+│  │   Forest     │  │   (RBF)      │  │   Network    │        │
+│  │              │  │              │  │   (MLP)      │        │
+│  └──────────────┘  └──────────────┘  └──────────────┘        │
+│         │                │                │                    │
+│         └────────────────┼────────────────┘                    │
+│                          │                                     │
+│              ┌───────────▼───────────┐                         │
+│              │   Best Model Selector │                         │
+│              │   (Auto-selected)     │                         │
+│              └───────────────────────┘                         │
+└─────────────────────────────┬─────────────────────────────────┘
+                              │
+┌─────────────────────────────▼─────────────────────────────────┐
+│                        DATA LAYER                              │
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐        │
+│  │   Raw Data   │  │  Processed   │  │    Models    │        │
+│  │   (CSV)      │  │    Data      │  │   & Scalers  │        │
+│  │              │  │  (Normalized)│  │   (.pkl)     │        │
+│  └──────────────┘  └──────────────┘  └──────────────┘        │
+└─────────────────────────────────────────────────────────────────┘
+```
 
-### Health Check
+### Data Flow Architecture
 
-GET request to the health endpoint returns the health status of the API including whether the service is healthy, if the machine learning model is loaded, and if the data scaler is loaded and ready for use.
+**Training Flow:**
 
-### Single Prediction
+```
+Raw Data → Preprocessing → Feature Engineering → Model Training → Model Evaluation → Model Selection → Model Persistence
+```
 
-POST request to the predict endpoint requires four physiological parameters as floating-point numbers: heart_rate in beats per minute (40-200 range), hrv or heart rate variability value (5-100 range), gsr or galvanic skin response value (0.5-15 range), and temperature in Celsius (35.0-40.0 range). Returns the predicted stress level as an integer (0 for low, 1 for medium, 2 for high), confidence score indicating prediction certainty, probability distribution across all three stress levels, and a descriptive message explaining the stress state.
+**Prediction Flow:**
 
-### Batch Prediction
+```
+User Input → Validation → Feature Engineering → Normalization → Model Inference → Response Generation → User Output
+```
 
-POST request to the batch-predict endpoint requires a data array containing multiple physiological data points, where each point includes heart_rate, hrv, gsr, and temperature values. The system processes all entries in the batch and returns predictions for each, including stress level, confidence score, probability distribution, and message. The response also includes the total number of samples processed.
+### Component Interaction
+
+1. **Data Flow**: Raw physiological data flows through preprocessing pipeline, gets feature engineering applied, and is used for model training. New predictions follow the same preprocessing and feature engineering steps.
+
+2. **Request Flow**: User requests come through either the Streamlit dashboard or direct API calls. FastAPI validates the input, applies feature engineering, normalizes data, runs model inference, and returns formatted responses.
+
+3. **Training Flow**: Complete pipeline from data generation through preprocessing, feature engineering, model training with multiple algorithms, evaluation, and automatic selection of the best performing model.
+
+## API Documentation
+
+### Base URL
+
+```
+http://localhost:8000
+```
+
+### Interactive API Documentation
+
+- **Swagger UI**: http://localhost:8000/docs
+- **ReDoc**: http://localhost:8000/redoc
+
+### API Endpoints
+
+#### 1. Root Endpoint
+
+**GET /** - API Information
+
+**Description**: Returns basic API information and available endpoints.
+
+**Response Example**:
+
+```json
+{
+  "message": "Stress Level Detection API",
+  "version": "1.0.0",
+  "environment": "development",
+  "endpoints": {
+    "health": "/health",
+    "predict": "/predict",
+    "batch_predict": "/batch-predict",
+    "docs": "/docs"
+  }
+}
+```
+
+**Status Codes**:
+
+- `200 OK`: Successful request
+
+---
+
+#### 2. Health Check
+
+**GET /health** - Service Health Status
+
+**Description**: Checks the health status of the API service and verifies that the machine learning model and scaler are loaded.
+
+**Response Example**:
+
+```json
+{
+  "status": "healthy",
+  "model": "loaded",
+  "scaler": "loaded"
+}
+```
+
+**Status Codes**:
+
+- `200 OK`: Service is healthy and ready
+- `503 Service Unavailable`: Model or scaler not loaded
+
+---
+
+#### 3. Single Prediction
+
+**POST /predict** - Predict Stress Level for Single Data Point
+
+**Description**: Accepts physiological data for a single individual and returns stress level prediction with confidence scores.
+
+**Request Body**:
+
+```json
+{
+  "heart_rate": 75.0,
+  "hrv": 45.0,
+  "gsr": 3.0,
+  "temperature": 36.5
+}
+```
+
+**Request Parameters**:
+| Parameter | Type | Range | Description |
+|-----------|------|-------|-------------|
+| heart_rate | float | 40-200 | Heart rate in beats per minute |
+| hrv | float | 5-100 | Heart rate variability value |
+| gsr | float | 0.5-15 | Galvanic skin response value |
+| temperature | float | 35.0-40.0 | Body temperature in Celsius |
+
+**Response Example**:
+
+```json
+{
+  "stress_level": 0,
+  "confidence": 0.95,
+  "probabilities": {
+    "low": 0.95,
+    "medium": 0.04,
+    "high": 0.01
+  },
+  "message": "Low stress - You're in a relaxed state"
+}
+```
+
+**Response Fields**:
+| Field | Type | Description |
+|-------|------|-------------|
+| stress_level | integer | Predicted stress level (0=Low, 1=Medium, 2=High) |
+| confidence | float | Confidence score (0.0 to 1.0) |
+| probabilities | object | Probability distribution for each stress level |
+| message | string | Human-readable stress level description |
+
+**Status Codes**:
+
+- `200 OK`: Successful prediction
+- `400 Bad Request`: Invalid input data or validation error
+- `503 Service Unavailable`: Model not loaded
+- `500 Internal Server Error`: Prediction failure
+
+**Error Response Example**:
+
+```json
+{
+  "detail": "Model not loaded. Please train the model first."
+}
+```
+
+---
+
+#### 4. Batch Prediction
+
+**POST /batch-predict** - Predict Stress Levels for Multiple Data Points
+
+**Description**: Accepts multiple physiological data points and returns predictions for each entry in the batch.
+
+**Request Body**:
+
+```json
+{
+  "data": [
+    {
+      "heart_rate": 75.0,
+      "hrv": 45.0,
+      "gsr": 3.0,
+      "temperature": 36.5
+    },
+    {
+      "heart_rate": 90.0,
+      "hrv": 25.0,
+      "gsr": 6.0,
+      "temperature": 37.2
+    }
+  ]
+}
+```
+
+**Request Parameters**:
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| data | array | Array of physiological data objects, each containing heart_rate, hrv, gsr, and temperature |
+
+**Response Example**:
+
+```json
+{
+  "predictions": [
+    {
+      "stress_level": 0,
+      "confidence": 0.95,
+      "probabilities": {
+        "low": 0.95,
+        "medium": 0.04,
+        "high": 0.01
+      },
+      "message": "Low stress - You're in a relaxed state"
+    },
+    {
+      "stress_level": 2,
+      "confidence": 0.92,
+      "probabilities": {
+        "low": 0.02,
+        "medium": 0.06,
+        "high": 0.92
+      },
+      "message": "High stress - Elevated stress levels detected"
+    }
+  ],
+  "total_samples": 2
+}
+```
+
+**Response Fields**:
+| Field | Type | Description |
+|-------|------|-------------|
+| predictions | array | Array of prediction objects, one for each input data point |
+| total_samples | integer | Total number of samples processed |
+
+**Status Codes**:
+
+- `200 OK`: Successful batch prediction
+- `400 Bad Request`: Invalid input data
+- `503 Service Unavailable`: Model not loaded
+- `500 Internal Server Error`: Batch prediction failure
+
+---
+
+### API Usage Examples
+
+#### Python Example
+
+```python
+import requests
+
+# Single prediction
+response = requests.post(
+    "http://localhost:8000/predict",
+    json={
+        "heart_rate": 75.0,
+        "hrv": 45.0,
+        "gsr": 3.0,
+        "temperature": 36.5
+    }
+)
+result = response.json()
+print(f"Stress Level: {result['stress_level']}")
+print(f"Confidence: {result['confidence']}")
+```
+
+#### cURL Example
+
+```bash
+curl -X POST "http://localhost:8000/predict" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "heart_rate": 75.0,
+    "hrv": 45.0,
+    "gsr": 3.0,
+    "temperature": 36.5
+  }'
+```
+
+#### JavaScript/Node.js Example
+
+```javascript
+const response = await fetch("http://localhost:8000/predict", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    heart_rate: 75.0,
+    hrv: 45.0,
+    gsr: 3.0,
+    temperature: 36.5,
+  }),
+});
+const result = await response.json();
+console.log("Stress Level:", result.stress_level);
+```
+
+### Error Handling
+
+The API uses standard HTTP status codes and returns error details in JSON format:
+
+- **400 Bad Request**: Invalid input data, missing required fields, or values outside acceptable ranges
+- **422 Unprocessable Entity**: Validation errors from Pydantic models
+- **503 Service Unavailable**: Model or scaler not loaded
+- **500 Internal Server Error**: Server-side errors during prediction
+
+All error responses include a `detail` field with error description.
 
 ## Stress Level Classification
 
