@@ -1,0 +1,62 @@
+# Configuration file for Stress Level Detection System
+
+# Data paths
+data:
+  raw_data_path: "data/raw_data.csv"
+  processed_data_path: "data/processed_data.csv"
+  train_data_path: "data/train_data.csv"
+  test_data_path: "data/test_data.csv"
+
+# Model paths
+model:
+  save_path: "models/stress_model.pkl"
+  scaler_path: "models/scaler.pkl"
+  feature_selector_path: "models/feature_selector.pkl"
+
+# Training parameters
+training:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+# Model hyperparameters
+models:
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+
+  svm:
+    C: 1.0
+    kernel: "rbf"
+    gamma: "scale"
+    random_state: 42
+
+  neural_network:
+    hidden_layer_sizes: [100, 50]
+    activation: "relu"
+    solver: "adam"
+    alpha: 0.0001
+    learning_rate: "constant"
+    max_iter: 500
+    random_state: 42
+
+# Feature engineering
+features:
+  rolling_window: 5
+  hrv_metrics: true
+  composite_indicators: true
+
+# API settings
+api:
+  host: "0.0.0.0"
+  port: 8000
+  title: "Stress Level Detection API"
+  version: "1.0.0"
+
+# Logging
+logging:
+  level: "INFO"
+  file: "logs/stress_detection.log"
